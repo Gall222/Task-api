@@ -4,36 +4,59 @@ FROM php:8.3-fpm
 ARG user
 ARG uid
 
-# Install dependencies
-RUN apt-get update && apt-get install -y bash git zip unzip openssl sudo
+# Install system dependencies
+RUN apt-get update && apt-get install -y \
+    git \
+    curl \
+    zip \
+    unzip \
+    libpq-dev \
+    libzip-dev \
+    libpng-dev \
+    libjpeg-dev \
+    libfreetype6-dev \
+    libssl-dev \
+    libonig-dev \
+    libxml2-dev \
+    && rm -rf /var/lib/apt/lists/*
 
-# Install composer
-RUN curl -sS https://getcomposer.org/installer | php -- --install-dir=/usr/local/bin --filename=composer
-
-# Install extensions
-RUN apt-get install -y libpq-dev \
-    && docker-php-ext-configure pgsql -with-pgsql=/usr/local/pgsql \
-    && docker-php-ext-install pdo pdo_pgsql pgsql
+# Install PHP extensions
+RUN docker-php-ext-configure gd --with-freetype --with-jpeg \
+    && docker-php-ext-install \
+        pdo \
+        pdo_pgsql \
+        pgsql \
+        zip \
+        exif \
+        pcntl \
+        bcmath \
+        gd \
+        mbstring \
+        xml
 
 # Install xdebug
 RUN pecl install xdebug-3.3.2 \
     && docker-php-ext-enable xdebug
 
-WORKDIR /app
-COPY . .
-
-COPY --from=composer:2.6.6 /usr/bin/composer /usr/local/bin/composer
+# Install composer
+COPY --from=composer:2.6.6 /usr/bin/composer /usr/bin/composer
 
 # Set working directory
 WORKDIR /var/www
 
-RUN useradd -G www-data,root,sudo -u $uid -p $(openssl passwd -1 '123') -d /home/$user $user
-RUN mkdir -p /home/$user/.composer && \
-    chown -R $user:$user /home/$user
+# Create system user to run Composer and Artisan Commands
+RUN useradd -G www-data,root -u $uid -d /home/$user $user \
+    && mkdir -p /home/$user/.composer \
+    && chown -R $user:$user /home/$user
+
+# Copy existing application directory contents
+COPY ../ /var/www
+
+# Copy existing application directory permissions
+RUN chown -R $user:$user /var/www
 
 USER $user
-#ADD . /var/www
-#RUN chown -R www-data:www-data /var/www
 
-EXPOSE 3000
+EXPOSE 9000
 
+CMD ["php-fpm"]
