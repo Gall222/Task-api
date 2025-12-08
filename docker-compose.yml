@@ -17,7 +17,7 @@ services:
       args:
         user: ${USER}
         uid: ${UID}
-      context: ./docker/php  # Теперь относительно корня
+      context: ./docker/php
       dockerfile: Dockerfile
     environment:
       DB_HOST: ${DB_HOST}
@@ -27,7 +27,7 @@ services:
       COMPOSER_MEMORY_LIMIT: -1
       PHP_IDE_CONFIG: ${PHP_IDE_CONFIG:-serverName=Docker}
     volumes:
-      - .:/var/www  # Теперь относительно корня
+      - .:/var/www
       - ./docker/docker-php-ext-xdebug.ini:/usr/local/etc/php/conf.d/docker-php-ext-xdebug.ini
     working_dir: /var/www
     networks:
@@ -63,15 +63,6 @@ services:
       POSTGRES_USER: ${DB_USERNAME}
       POSTGRES_PASSWORD: ${DB_PASSWORD}
       PGDATA: /var/lib/postgresql/data
-    networks:
-      - app
-
-  mailpit:
-    image: axllent/mailpit
-    container_name: ${APP_NAME}-mailpit
-    ports:
-      - "1025:1025"
-      - "8025:8025"
     networks:
       - app
 

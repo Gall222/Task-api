@@ -137,8 +137,7 @@
                                     "title",
                                     "description",
                                     "status",
-                                    "due_date",
-                                    "user_id"
+                                    "due_date"
                                 ],
                                 "properties": {
                                     "title": {
@@ -161,10 +160,6 @@
                                         "type": "string",
                                         "format": "date",
                                         "example": "2025-01-10"
-                                    },
-                                    "user_id": {
-                                        "type": "integer",
-                                        "example": 1
                                     },
                                     "attachment": {
                                         "type": "string",

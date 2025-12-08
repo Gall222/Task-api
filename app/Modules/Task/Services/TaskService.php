@@ -27,6 +27,8 @@ class TaskService implements TaskServiceInterface
 
     public function create(array $data, $uploadedFile = null): Task
     {
+        $data['user_id'] = auth()->id();
+
         $task = $this->repository->create($data);
 
         if ($uploadedFile) {

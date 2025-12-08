@@ -54,12 +54,11 @@ class TaskController extends Controller
      *         @OA\MediaType(
      *             mediaType="multipart/form-data",
      *             @OA\Schema(
-     *                 required={"title","description","status","due_date","user_id"},
+     *                 required={"title","description","status","due_date"},
      *                 @OA\Property(property="title", type="string", example="Моя задача"),
      *                 @OA\Property(property="description", type="string", example="Описание задачи"),
      *                 @OA\Property(property="status", type="string", enum={"planned","in_progress","done"}),
      *                 @OA\Property(property="due_date", type="string", format="date", example="2025-01-10"),
-     *                 @OA\Property(property="user_id", type="integer", example=1),
      *                 @OA\Property(property="attachment", type="string", format="binary")
      *             )
      *         )

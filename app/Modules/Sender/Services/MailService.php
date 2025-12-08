@@ -16,10 +16,11 @@ final class MailService implements MailServiceInterface
     public function send(string $message, string $to): void
     {
         try {
-            Mail::raw($message,
-                fn($msg) => $msg->to($to)->subject('Новая задача')
-            );
-        } catch (Exception $exception){
+            Mail::raw($message, function ($msg) use ($to) {
+                $msg->to($to)
+                    ->subject('Новая задача');
+            });
+        } catch (Exception $exception) {
             Log::alert($exception);
         }
     }
